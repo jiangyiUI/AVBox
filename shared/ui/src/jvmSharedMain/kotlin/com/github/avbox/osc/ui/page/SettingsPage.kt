@@ -75,6 +75,7 @@ data class SettingsPageActions(
     val openPlaySettings: () -> Unit,
     val openPreference: () -> Unit,
     val openLogs: (() -> Unit)? = null,
+    val openAdvanced: (() -> Unit)? = null,
     val openGithub: () -> Unit,
     val setDefaultLoadLive: (Boolean) -> Unit,
     val setHistoryLimit: (Int) -> Unit,
@@ -92,6 +93,7 @@ fun SettingsPage(
     val navStart = contentPadding.calculateStartPadding(LocalLayoutDirection.current)
     val navBottom = contentPadding.calculateBottomPadding()
     val openLogs = actions.openLogs
+    val openAdvanced = actions.openAdvanced
     var aboutSheet by remember { mutableStateOf(false) }
     val cacheClearedText = stringResource(Res.string.toast_cache_cleared)
 
@@ -144,13 +146,23 @@ fun SettingsPage(
                         onClick = actions.openPlaySettings,
                     )
                 }
-                SettingsCard(if (openLogs != null) SettingsCardPosition.MIDDLE else SettingsCardPosition.LAST) {
+                SettingsCard(if (openAdvanced != null || openLogs != null) SettingsCardPosition.MIDDLE else SettingsCardPosition.LAST) {
                     SettingsRow(
                         title = stringResource(Res.string.settings_preference_title),
                         subtitle = stringResource(Res.string.settings_preference_subtitle),
                         iconRes = Res.drawable.ic_settings_preference,
                         onClick = actions.openPreference,
                     )
+                }
+                if (openAdvanced != null) {
+                    SettingsCard(if (openLogs != null) SettingsCardPosition.MIDDLE else SettingsCardPosition.LAST) {
+                        SettingsRow(
+                            title = stringResource(Res.string.settings_advanced),
+                            subtitle = stringResource(Res.string.settings_advanced_subtitle),
+                            iconRes = Res.drawable.ic_adv_crown,
+                            onClick = openAdvanced,
+                        )
+                    }
                 }
                 if (openLogs != null) {
                     SettingsCard(SettingsCardPosition.LAST) {

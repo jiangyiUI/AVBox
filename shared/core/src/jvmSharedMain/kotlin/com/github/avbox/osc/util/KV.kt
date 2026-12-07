@@ -68,6 +68,28 @@ object KV {
         return matched
     }
 
+    @JvmStatic
+    fun rawSnapshot(excludePrefix: String = "boot_"): Map<String, String> {
+        val instance = requireStore()
+        val out = linkedMapOf<String, String>()
+        val all = instance.allKeys() ?: return out
+        for (key in all) {
+            if (key == null) continue
+            if (excludePrefix.isNotEmpty() && key.startsWith(excludePrefix)) continue
+            val value = instance.decodeString(key) ?: continue
+            out[key] = value
+        }
+        return out
+    }
+
+    @JvmStatic
+    fun rawRestore(values: Map<String, String>) {
+        val instance = requireStore()
+        for ((key, value) in values) {
+            instance.encode(key, value)
+        }
+    }
+
     private fun requireStore(): KeyValueStore {
         val instance = store
         if (instance == null) throw IllegalStateException("KV 未安装存储后端") // i18n: keep(异常消息)

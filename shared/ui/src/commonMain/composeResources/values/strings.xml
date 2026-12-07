@@ -502,6 +502,30 @@
     <string name="settings_app_tagline">一款开源的视频播放器</string>
     <string name="settings_app_version">应用版本</string>
 
+    <string name="settings_advanced">高级设置</string>
+    <string name="settings_advanced_subtitle">播放UA与配置文件</string>
+    <string name="advanced_group_ua">播放UA</string>
+    <string name="advanced_custom_user_agent">自定义 User-Agent</string>
+    <string name="advanced_custom_user_agent_unset">未设置，使用频道或默认 UA</string>
+    <string name="advanced_group_config">配置文件</string>
+    <string name="advanced_backup">备份</string>
+    <string name="advanced_backup_subtitle">保存全部设置与点播、TMDB、直播配置</string>
+    <string name="advanced_restore">恢复</string>
+    <string name="advanced_restore_subtitle">从备份文件恢复设置与配置</string>
+    <string name="advanced_ua_dialog_title">自定义 User-Agent</string>
+    <string name="advanced_ua_dialog_hint">请输入 User-Agent</string>
+    <string name="advanced_restore_confirm_title">恢复配置</string>
+    <string name="advanced_restore_confirm_text">将从备份文件恢复全部设置与配置，并覆盖当前内容。确定继续吗？</string>
+    <string name="advanced_restore_restart_title">恢复完成</string>
+    <string name="advanced_restore_restart_text">配置已恢复，需要重启应用才能生效。是否立即重启？</string>
+    <string name="advanced_restart_now">立即重启</string>
+    <string name="advanced_toast_saved">已保存</string>
+    <string name="advanced_toast_save_failed">保存失败</string>
+    <string name="advanced_toast_exported">配置文件已导出</string>
+    <string name="advanced_toast_export_failed">导出失败</string>
+    <string name="advanced_toast_import_invalid">导入失败，文件格式不正确</string>
+    <string name="advanced_toast_import_success">导入成功</string>
+
     <string name="settings_preference_title">偏好设置</string>
     <string name="settings_history_merge">历史合并</string>
     <string name="settings_incognito">无痕模式</string>

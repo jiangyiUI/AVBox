@@ -85,6 +85,9 @@
             android:name=".ui.PartitionListActivity"
             android:launchMode="singleTop" />
         <activity
+            android:name=".ui.AdvancedSettingsActivity"
+            android:configChanges="orientation|screenSize" />
+        <activity
             android:name=".ui.ConfigManageActivity"
             android:exported="true"
             android:launchMode="singleTop">

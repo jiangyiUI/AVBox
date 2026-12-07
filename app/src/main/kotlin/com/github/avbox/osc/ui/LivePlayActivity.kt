@@ -708,6 +708,10 @@ class LivePlayActivity : BaseActivity() {
         if (item.channelFormat.orEmpty().isNotEmpty()) {
             header[MediaSources.HEADER_FORMAT] = item.channelFormat.orEmpty()
         }
+        val customUa = KV.get<String>(KVKeys.CUSTOM_USER_AGENT).orEmpty()
+        if (customUa.isNotEmpty()) {
+            header["User-Agent"] = customUa
+        }
         return if (header.isEmpty()) null else header
     }
 

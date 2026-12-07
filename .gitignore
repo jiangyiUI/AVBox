@@ -127,3 +127,10 @@ logs/
 
 # 桌面端 CPython 运行时与 site-packages（由 tools/prepare-python.ps1 准备，不入库）
 desktop/runtime/
+
+# 构建产物：release 输出的 apk / mapping / output-metadata（mapping.txt 常超 100MB，会导致 push 被拒）
+/app/release/
+
+# 本地构建产物（APK / mapping / output-metadata），不入库
+/app/release/
+/app/debug/

@@ -502,6 +502,30 @@
     <string name="settings_app_tagline">Open-source video player</string>
     <string name="settings_app_version">App version</string>
 
+    <string name="settings_advanced">Advanced Settings</string>
+    <string name="settings_advanced_subtitle">Playback UA &amp; config files</string>
+    <string name="advanced_group_ua">Playback UA</string>
+    <string name="advanced_custom_user_agent">Custom User-Agent</string>
+    <string name="advanced_custom_user_agent_unset">Not set, using channel or default UA</string>
+    <string name="advanced_group_config">Config Files</string>
+    <string name="advanced_backup">Backup</string>
+    <string name="advanced_backup_subtitle">Save all settings and VOD/TMDB/live configs</string>
+    <string name="advanced_restore">Restore</string>
+    <string name="advanced_restore_subtitle">Restore settings and configs from a backup file</string>
+    <string name="advanced_ua_dialog_title">Custom User-Agent</string>
+    <string name="advanced_ua_dialog_hint">Enter a User-Agent</string>
+    <string name="advanced_restore_confirm_title">Restore Config</string>
+    <string name="advanced_restore_confirm_text">All settings and configs will be restored from the backup file, overwriting the current content. Continue?</string>
+    <string name="advanced_restore_restart_title">Restore Complete</string>
+    <string name="advanced_restore_restart_text">Configs restored. The app must be restarted to take effect. Restart now?</string>
+    <string name="advanced_restart_now">Restart Now</string>
+    <string name="advanced_toast_saved">Saved</string>
+    <string name="advanced_toast_save_failed">Save failed</string>
+    <string name="advanced_toast_exported">Config exported</string>
+    <string name="advanced_toast_export_failed">Export failed</string>
+    <string name="advanced_toast_import_invalid">Import failed: invalid file format</string>
+    <string name="advanced_toast_import_success">Import succeeded</string>
+
     <string name="settings_preference_title">Preferences</string>
     <string name="settings_history_merge">Merge History</string>
     <string name="settings_incognito">Incognito Mode</string>

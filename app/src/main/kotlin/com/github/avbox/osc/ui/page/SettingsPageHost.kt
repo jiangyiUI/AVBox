@@ -12,6 +12,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.github.avbox.osc.R
+import com.github.avbox.osc.ui.AdvancedSettingsActivity
 import com.github.avbox.osc.ui.ConfigManageActivity
 import com.github.avbox.osc.ui.PageRoute
 import com.github.avbox.osc.ui.platform.DohOptions
@@ -70,6 +71,7 @@ fun SettingsPageHost(contentPadding: PaddingValues = PaddingValues(0.dp)) {
             openTheme = { PageRoute.THEME_SETTINGS.start(context) },
             openPlaySettings = { PageRoute.PLAY_SETTINGS.start(context) },
             openPreference = { PageRoute.PREFERENCE_SETTINGS.start(context) },
+            openAdvanced = { AdvancedSettingsActivity.start(context) },
             openGithub = {
                 SpiderStorageNotice.suppress()
                 if (!PlatformNavigator.openUrl(SettingsLinks.GITHUB_REPO)) {

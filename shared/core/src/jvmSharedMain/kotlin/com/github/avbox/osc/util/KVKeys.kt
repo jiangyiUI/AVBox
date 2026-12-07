@@ -60,6 +60,7 @@ object KVKeys {
     const val AUTO_SWITCH_LINE_DEFAULT = true
     const val COLLECT_COLUMNS = "collect_columns"
     const val LIVE_WEB_HEADER = "live_web_header"
+    const val CUSTOM_USER_AGENT = "play_user_agent"
     const val DEFAULT_LOAD_LIVE = "DEFAULT_LOAD_LIVE"
     const val SEARCH_HISTORY = "search_history"
     const val HOME_HOT = "home_hot"
