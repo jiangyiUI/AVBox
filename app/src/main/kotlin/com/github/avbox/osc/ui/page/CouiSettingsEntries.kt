@@ -162,6 +162,17 @@ internal fun settingsGroups(
                 onClick = actions.openPreference,
             ),
         )
+        actions.openAdvanced?.let { openAdvanced ->
+            add(
+                SettingsNavEntry(
+                    title = stringResource(Res.string.settings_advanced),
+                    subtitle = stringResource(Res.string.settings_advanced_subtitle),
+                    iconRes = Res.drawable.ic_adv_crown,
+                    tone = SettingsIconTone.Yellow,
+                    onClick = openAdvanced,
+                ),
+            )
+        }
         actions.openLogs?.let { openLogs ->
             add(
                 SettingsNavEntry(
