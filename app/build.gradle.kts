@@ -107,6 +107,15 @@ androidComponents {
     }
 }
 
+// IntelliJ/Android Studio 2026.x requests these IDE-model tasks during Gradle Sync.
+// With AGP 9 + android.builtInKotlin=false the deprecated 'kotlin.android' plugin
+// does NOT register them on :app (the KMP modules do, which is why only :app fails
+// Sync with "Task 'prepareKotlinBuildScriptModel' not found"). Register no-op
+// placeholders so the IDE can find and execute them.
+listOf("prepareKotlinBuildScriptModel", "prepareKotlinIdeaImport").forEach { name ->
+    if (tasks.findByName(name) == null) tasks.register(name)
+}
+
 dependencies {
     api(fileTree("libs") { include("*.jar", "*.aar") })
 

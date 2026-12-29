@@ -49,7 +49,7 @@ chaquopy {
             ?.let { buildPython(it) }
         pip {
             options("-i", "https://repo.huaweicloud.com/repository/pypi/simple/")
-            options("--extra-index-url", "https://chaquo.com/pypi-13.1")
+            options("--find-links", file("wheels").absolutePath)
             install("lxml")
             install("ujson")
             install("pyquery==2.0.2")

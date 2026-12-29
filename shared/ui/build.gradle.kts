@@ -81,9 +81,19 @@ android {
         targetCompatibility = JavaVersion.VERSION_25
     }
 
+    // Compose Preview (AGP 9's generateDebugComposePreviewRunfiles) requires Android
+    // resources to be available in unit tests; default is false, which makes the IDE
+    // model build fail with "Android resources are excluded from unit tests".
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
 }
 
 androidComponents {
+    beforeVariants { variant ->
+        (variant as? com.android.build.api.variant.HasUnitTestBuilder)?.enableUnitTest = true
+    }
     onVariants { variant ->
         variant.sources.res?.addStaticSourceDirectory("src/commonMain/composeResources")
     }

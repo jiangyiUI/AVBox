@@ -79,6 +79,7 @@ data class SettingsPageActions(
     val openPlaySettings: () -> Unit,
     val openPreference: () -> Unit,
     val openLogs: (() -> Unit)? = null,
+    val openAdvanced: (() -> Unit)? = null,
     val openGithub: () -> Unit,
     val setDefaultLoadLive: (Boolean) -> Unit,
     val setHistoryLimit: (Int) -> Unit,
@@ -235,6 +236,16 @@ private fun settingsGroups(
                 onClick = actions.openPreference,
             ),
         )
+        actions.openAdvanced?.let { openAdvanced ->
+            add(
+                SettingsNavItem(
+                    title = stringResource(Res.string.settings_advanced),
+                    subtitle = stringResource(Res.string.settings_advanced_subtitle),
+                    iconRes = Res.drawable.ic_adv_crown,
+                    onClick = openAdvanced,
+                ),
+            )
+        }
         actions.openLogs?.let { openLogs ->
             add(
                 SettingsNavItem(

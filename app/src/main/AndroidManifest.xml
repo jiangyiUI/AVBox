@@ -85,6 +85,9 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.PartitionListActivity" />
         <activity
+            android:name=".ui.AdvancedSettingsActivity"
+            android:configChanges="orientation|screenSize" />
+        <activity
             android:name=".ui.ConfigManageActivity"
             android:exported="true"
             android:launchMode="singleTop"
